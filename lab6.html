@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Матренин Николай Алексеевич, группа 251-362, лабораторная работа № 6</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <img src="logo.svg" alt="Логотип университета">
+    <h1>Матренин Николай Алексеевич, группа 251-362, лабораторная работа № 6</h1>
+</header>
+
+<main>
+    <h2>Задание 1. Возведение в степень</h2>
+    <input id="x" type="number" step="any" placeholder="Число">
+    <input id="n" type="number" step="1" placeholder="Степень">
+    <button type="button" onclick="task1()">Решить</button>
+    <p id="r1"></p>
+
+    <h2>Задание 2. НОД</h2>
+    <input id="a" type="number" step="1" placeholder="Первое число">
+    <input id="b" type="number" step="1" placeholder="Второе число">
+    <button type="button" onclick="task2()">Решить</button>
+    <p id="r2"></p>
+
+    <h2>Задание 3. Минимальная цифра</h2>
+    <input id="num" type="text" inputmode="numeric" placeholder="Введите целое число">
+    <button type="button" onclick="task3()">Решить</button>
+    <p id="r3"></p>
+
+    <h2>Задание 4. Pluralization</h2>
+    <input id="count" type="number" step="1" min="0" placeholder="Введите количество">
+    <button type="button" onclick="task4()">Решить</button>
+    <p id="r4"></p>
+
+    <h2>Задание 5. Числа Фибоначчи</h2>
+    <input id="f" type="number" step="1" min="0" placeholder="Номер числа">
+    <button type="button" onclick="task5()">Решить</button>
+    <p id="r5"></p>
+</main>
+
+<footer>
+    Лабораторная работа № 6
+</footer>
+
+<script>
+"use strict";
+
+// Задание 1. Возведение в степень
+function task1() {
+    let x = Number(document.getElementById("x").value);
+    let n = Number(document.getElementById("n").value);
+
+    if (document.getElementById("x").value === "" ||
+        document.getElementById("n").value === "" ||
+        !Number.isFinite(x) || !Number.isInteger(n)) {
+        document.getElementById("r1").textContent = "Введите число и целую степень.";
+        return;
+    }
+
+    if (x === 0 && n < 0) {
+        document.getElementById("r1").textContent = "Ноль нельзя возвести в отрицательную степень.";
+        return;
+    }
+
+    let result = 1;
+    let power = Math.abs(n);
+
+    for (let i = 0; i < power; i++) {
+        result = result * x;
+    }
+
+    if (n < 0) {
+        result = 1 / result;
+    }
+
+    document.getElementById("r1").textContent = result;
+}
+
+// Задание 2. НОД
+function task2() {
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+
+    if (document.getElementById("a").value === "" ||
+        document.getElementById("b").value === "" ||
+        !Number.isInteger(a) || !Number.isInteger(b)) {
+        document.getElementById("r2").textContent = "Введите два целых числа.";
+        return;
+    }
+
+    a = Math.abs(a);
+    b = Math.abs(b);
+
+    while (b !== 0) {
+        let c = b;
+        b = a % b;
+        a = c;
+    }
+
+    document.getElementById("r2").textContent = a;
+}
+
+// Задание 3. Минимальная цифра
+function task3() {
+    let num = document.getElementById("num").value.trim();
+
+    if (!/^-?\d+$/.test(num)) {
+        document.getElementById("r3").textContent = "Введите целое число.";
+        return;
+    }
+
+    num = num.replace("-", "");
+    let min = 9;
+
+    for (let i = 0; i < num.length; i++) {
+        let digit = Number(num[i]);
+
+        if (digit < min) {
+            min = digit;
+        }
+    }
+
+    document.getElementById("r3").textContent = min;
+}
+
+// Задание 4. Pluralization
+function pluralizeRecords(n) {
+    let lastTwo = n % 100;
+    let lastOne = n % 10;
+
+    if (n === 0) {
+        return "В результате выполнения запроса не было найдено ни одной записи.";
+    }
+
+    if (lastTwo >= 11 && lastTwo <= 14) {
+        return "В результате выполнения запроса было найдено " + n + " записей.";
+    } else if (lastOne === 1) {
+        return "В результате выполнения запроса была найдена " + n + " запись.";
+    } else if (lastOne >= 2 && lastOne <= 4) {
+        return "В результате выполнения запроса было найдено " + n + " записи.";
+    } else {
+        return "В результате выполнения запроса было найдено " + n + " записей.";
+    }
+}
+
+function task4() {
+    let value = document.getElementById("count").value;
+    let n = Number(value);
+
+    if (value === "" || !Number.isInteger(n) || n < 0) {
+        document.getElementById("r4").textContent = "Введите целое неотрицательное число.";
+        return;
+    }
+
+    document.getElementById("r4").textContent = pluralizeRecords(n);
+}
+
+// Задание 5. Числа Фибоначчи
+function task5() {
+    let value = document.getElementById("f").value;
+    let n = Number(value);
+
+    if (value === "" || !Number.isInteger(n) || n < 0) {
+        document.getElementById("r5").textContent = "Введите целый номер от 0 и выше.";
+        return;
+    }
+
+    let a = 0;
+    let b = 1;
+
+    for (let i = 0; i < n; i++) {
+        let c = a + b;
+        a = b;
+        b = c;
+    }
+
+    document.getElementById("r5").textContent = a;
+}
+</script>
+</body>
+</html>
